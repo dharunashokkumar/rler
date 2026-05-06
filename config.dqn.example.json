@@ -1,0 +1,48 @@
+{
+  "symbol": "RELIANCE.NS",
+  "exchange": "NSE",
+  "timeframe": "15m",
+  "data": {
+    "provider": "csv",
+    "csvPath": "data/sample_15m.csv",
+    "yahooRange": "60d",
+    "cachePath": "data/latest_15m.csv"
+  },
+  "portfolio": {
+    "initialCash": 100000,
+    "transactionCostBps": 5,
+    "maxPosition": 1
+  },
+  "training": {
+    "episodes": 5,
+    "learningRate": 0.12,
+    "discount": 0.97,
+    "epsilonStart": 1,
+    "epsilonMin": 0.05,
+    "epsilonDecay": 0.95,
+    "seed": 42,
+    "trainRatio": 0.7
+  },
+  "agent": {
+    "kind": "dqn",
+    "hidden": 64,
+    "learningRate": 0.0005,
+    "minBufferToLearn": 32,
+    "batchSize": 32,
+    "targetSyncInterval": 100
+  },
+  "reward": {
+    "overtradePenalty": 0.0002,
+    "invalidActionPenalty": 0.0005,
+    "drawdownPenalty": 0.05
+  },
+  "risk": {
+    "maxDrawdownPct": 0.15
+  },
+  "paper": {
+    "onlineLearning": true,
+    "explorationRate": 0,
+    "pollSeconds": 900
+  },
+  "outputDir": "runs"
+}

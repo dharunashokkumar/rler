@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>RLER Paper Desk</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <main class="shell">
+      <aside class="company-rail" aria-label="NSE company selector">
+        <div class="monogram">RL</div>
+        <label class="field">
+          <span>Company</span>
+          <input id="companySearch" type="search" autocomplete="off" placeholder="RELIANCE, TCS, INFY">
+        </label>
+        <div id="companyList" class="company-list"></div>
+      </aside>
+
+      <section class="desk">
+        <header class="masthead">
+          <div>
+            <p class="eyebrow">Paper-only reinforcement lab</p>
+            <h1 id="selectedTitle">Select an NSE equity</h1>
+          </div>
+          <div class="selected-slip">
+            <span id="selectedSymbol">RELIANCE.NS</span>
+            <small id="selectedName">Reliance Industries Limited</small>
+          </div>
+        </header>
+
+        <section class="controls" aria-label="Simulation settings">
+          <label class="field source-field">
+            <span>Data source</span>
+            <select id="dataSource">
+              <option value="sample">Sample candles</option>
+              <option value="yahoo">Free Yahoo 15m</option>
+              <option value="csv">Custom CSV path</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>CSV path</span>
+            <input id="csvPath" type="text" value="data/sample_15m.csv">
+          </label>
+          <label class="field">
+            <span>Yahoo range</span>
+            <select id="yahooRange">
+              <option value="5d">5d</option>
+              <option value="30d">30d</option>
+              <option value="60d" selected>60d</option>
+            </select>
+          </label>
+          <label class="field compact">
+            <span>Assumed days</span>
+            <input id="testDays" type="number" min="1" max="20" step="1" value="1">
+          </label>
+          <label class="field compact">
+            <span>Cash</span>
+            <input id="initialCash" type="number" min="1000" step="1000" value="100000">
+          </label>
+          <label class="field compact">
+            <span>Cost bps</span>
+            <input id="transactionCostBps" type="number" min="0" step="1" value="5">
+          </label>
+          <label class="field compact">
+            <span>Episodes</span>
+            <input id="episodes" type="number" min="1" max="2000" step="10" value="120">
+          </label>
+          <label class="field compact">
+            <span>Drawdown cap</span>
+            <input id="maxDrawdownPct" type="number" min="0.01" max="0.9" step="0.01" value="0.15">
+          </label>
+          <label class="toggle">
+            <input id="onlineLearning" type="checkbox" checked>
+            <span>Online paper learning</span>
+          </label>
+          <div class="button-row">
+            <button id="backtestBtn" class="primary" type="button">Run backtest</button>
+            <button id="trainBtn" type="button">Train model</button>
+            <button id="paperBtn" type="button">Paper replay</button>
+          </div>
+        </section>
+
+        <section class="results-grid">
+          <div class="chart-panel">
+            <div class="panel-head">
+              <div>
+                <p class="eyebrow">Equity curve</p>
+                <h2 id="runTitle">Waiting for a run</h2>
+              </div>
+              <span id="runStatus" class="status-pill">idle</span>
+            </div>
+            <canvas id="equityCanvas" width="960" height="420"></canvas>
+          </div>
+
+          <div id="metrics" class="metrics" aria-label="Run metrics"></div>
+        </section>
+
+        <section class="ops-grid" aria-label="Live operations">
+          <div class="ops-panel">
+            <div class="panel-head">
+              <h2>Run history</h2>
+              <span id="runHistoryStatus">connecting</span>
+            </div>
+            <ul id="runHistoryList" class="run-history-list"></ul>
+          </div>
+
+          <div class="ops-panel">
+            <div class="panel-head">
+              <h2>Live events</h2>
+              <span id="liveEventStatus">offline</span>
+            </div>
+            <ul id="liveEventList" class="live-event-list"></ul>
+          </div>
+
+          <div class="ops-panel">
+            <div class="panel-head">
+              <h2>Alerts</h2>
+              <span id="alertCount">0</span>
+            </div>
+            <ul id="alertList" class="alert-list"></ul>
+          </div>
+        </section>
+
+        <section class="lower-grid">
+          <div class="tape">
+            <div class="panel-head">
+              <h2>Entry and exit tape</h2>
+              <span id="tradeCount">0 trades</span>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Entry</th>
+                    <th>Exit</th>
+                    <th>In</th>
+                    <th>Out</th>
+                    <th>P/L</th>
+                    <th>Return</th>
+                  </tr>
+                </thead>
+                <tbody id="tradeRows"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="journal">
+            <div class="panel-head">
+              <h2>Decision journal</h2>
+              <span id="journalCount">0 signals</span>
+            </div>
+            <div id="journalList" class="journal-list"></div>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <script type="module" src="/app.js"></script>
+    <script type="module" src="/monitor.js"></script>
+  </body>
+</html>

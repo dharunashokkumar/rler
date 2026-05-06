@@ -1,0 +1,37 @@
+{
+  "name": "rler",
+  "version": "0.2.0",
+  "description": "Single-symbol NSE 15-minute candle reinforcement-learning paper trader.",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/dharunashokkumar/rler.git"
+  },
+  "bugs": {
+    "url": "https://github.com/dharunashokkumar/rler/issues"
+  },
+  "homepage": "https://github.com/dharunashokkumar/rler#readme",
+  "keywords": [
+    "reinforcement-learning",
+    "paper-trading",
+    "nse",
+    "backtesting",
+    "tensorflow-js"
+  ],
+  "scripts": {
+    "test": "node --test --test-isolation=none",
+    "fetch": "node src/cli.js fetch",
+    "train": "node src/cli.js train",
+    "backtest": "node src/cli.js backtest",
+    "validate": "node src/cli.js validate",
+    "paper": "node src/cli.js paper",
+    "dash": "node src/server.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@tensorflow/tfjs": "^4.22.0"
+  }
+}

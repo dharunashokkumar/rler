@@ -1,0 +1,27 @@
+name: Support request
+description: Ask for help with setup, commands, or documented behavior.
+title: "[Support]: "
+labels:
+  - question
+body:
+  - type: textarea
+    id: question
+    attributes:
+      label: Question
+      description: What are you trying to do?
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Context
+      description: Include commands, config snippets with secrets removed, and whether sample data works.
+    validations:
+      required: true
+  - type: checkboxes
+    id: scope
+    attributes:
+      label: Scope
+      options:
+        - label: I am not asking for financial advice, investment recommendations, or profit guarantees.
+          required: true
